@@ -13,29 +13,72 @@ const messages = {
 
             title:{
                 developer:'Nathan Ferreira',
-                office:'Desarrollador full-stack'
+                office:'Datos, automatización y software'
             },
 
 
             workExperience:{
                 title:'Experiencia',
-                nativeg:{
-                    companyName:'NATIVEG',
-                    office:'Analista de comercio electrónico',
-                    description:{
-                        title:'Desarrollo/Operativo',
-                        mainText:'En el área de Desarrollo/Operacional logré resultados significativos implementando el sistema de comercio electrónico, desarrollé funcionalidades como (Cálculo de envío en el carrito, Sincronización de cupones con una plataforma de pago externa, entre otras) usando Shopify Liquid e integraciones vía APIs En la operación configuré el ERP Bling llenando datos técnicos del producto, así como también configuré CFOPs e impuestos con ayuda de la contabilidad, gestioné integraciones y establecí procesos de facturación y logística.',
-                        keySkills:{
-                            title:'Habilidades clave',
-                            development:'- Desarrollo web: JavaScript, Shopify Liquid, HTML, CSS, Node.js',
-                            admin:'- Administración: Excel, Bling ERP',
-                            marketing:'- Marketing: Meta Business (Facebook/Instagram), Google Ads',
-                            design:'- Design: Adobe Photoshop, CorelDraw, Adobe Premiere'
-                        }
+                },
+            profile: {
+                "summary": "En Prosegur desarrollo soluciones de BI, aplicaciones empresariales y apps móviles que ayudan a los equipos a identificar riesgos, priorizar acciones y evaluar el desempeño operativo y la rentabilidad de los contratos.",
+                "education": "Ingeniería de Computación · UNIVESP · 2024–2029",
+                "jobs": [
+                    {
+                        "period": "10/2025 – Actualidad",
+                        "role": "Analista de BI júnior",
+                        "company": "Grupo Prosegur",
+                        "contributions": [
+                            {
+                                "title": "Inteligencia de negocios",
+                                "text": "Integro datos operativos, comerciales y financieros en Power BI. Con modelos relacionales, Power Query y medidas DAX, los responsables pueden comparar costes, márgenes y NPS por cliente y grupo empresarial. Las tendencias históricas y la clasificación por nivel de riesgo ayudan a decidir qué contratos requieren atención."
+                            },
+                            {
+                                "title": "Aplicaciones y automatización",
+                                "text": "Desarrollo aplicaciones móviles con React Native y aplicaciones empresariales con Power Apps. Centralicé las evaluaciones por cliente y sede en SharePoint y automaticé las alertas para supervisores y equipos de seguridad laboral. Con Dataverse y Power Automate estandaricé las comunicaciones contractuales y el seguimiento de asuntos pendientes."
+                            },
+                            {
+                                "title": "Ingeniería de datos e integración",
+                                "text": "Automaticé la recopilación de datos de sistemas corporativos con Python, Selenium y APIs. Creo procesos ETL con Pandas y SQL para proporcionar datos estandarizados a los equipos de BI e integro servicios de Microsoft 365 mediante Microsoft Graph."
+                            },
+                            {
+                                "title": "Software e infraestructura",
+                                "text": "Desarrollo APIs con FastAPI y PostgreSQL, diseño la infraestructura de las aplicaciones en Azure y automatizo el despliegue de nuevas versiones mediante flujos de CI/CD."
+                            }
+                        ]
+                    },
+                    {
+                        "period": "06/2025 – 10/2025",
+                        "role": "Analista de Control de Personal · Sr.",
+                        "company": "Grupo Prosegur",
+                        "description": "Creé procesos ETL en Python y digitalicé operaciones internas con Power Platform."
+                    },
+                    {
+                        "period": "03/2025 – 06/2025",
+                        "role": "Analista de Control de Personal · Intermedio",
+                        "company": "Grupo Prosegur",
+                        "description": "Automaticé la extracción de datos web con Python y desarrollé herramientas para los equipos de operaciones."
+                    },
+                    {
+                        "period": "06/2024 – 03/2025",
+                        "role": "Analista de Control de Personal · Jr.",
+                        "company": "Grupo Prosegur",
+                        "description": "Creé paneles en Power BI y automaticé tareas recurrentes con Python."
+                    },
+                    {
+                        "period": "06/2022 – 02/2023",
+                        "role": "Analista de comercio electrónico",
+                        "company": "NATIVEG",
+                        "description": "Implementé la tienda con Shopify Liquid, integré el pago mediante API y organicé la facturación y la logística en Bling ERP."
                     }
-                }
+                ],
+                "skills": [
+                    "Datos y BI",
+                    "Automatización e integración",
+                    "Backend y nube",
+                    "Web y móvil"
+                ]
             },
-
             skill:{
                 title:'Habilidades',
                 programmingLanguages:{
@@ -84,20 +127,6 @@ const messages = {
                     }
                 }
             },
-
-            projects:{
-                title:'Proyectos',
-                nativeg:{
-                    title:'NATIVEG',
-                    description:'E-commerce desarrollado para la marca de cosmética NATIVEG, con el objetivo de posibilitar el marketing online y como “recepción” de nuevos clientes'
-                },
-                datahash:{
-                    title:'DataHash',
-                    description:'Web institucional, en este proyecto buscamos traducir la experiencia y excelencia de DataHash en análisis de datos en una presencia online sólida e informativa, destacando su presencia en el sector.'
-                }
-
-            },
-
 
             contact:{
                 title:'Contacto',

@@ -13,29 +13,72 @@ const messages = {
 
             title:{
                 developer:'Nathan Ferreira',
-                office:'Full-stack developer'
+                office:'Data, automation and software'
             },
 
 
             workExperience:{
                 title:'Experience',
-                nativeg:{
-                    companyName:'NATIVEG',
-                    office:'E-commerce Analyst',
-                    description:{
-                        title:'Development/Operational',
-                        mainText:'In the Development/Operational area, I achieved significant results implementing the e-commerce system, I developed features such as (Calculation of shipping in the cart, Synchronization of coupons with an external checkout platform, among others) using Shopify Liquid and integrations via APIs. In the operation, I configured ERP Bling filling out technical product data, as well as configuring CFOPs and taxes with the help of accounting, managed integrations and established billing and logistics processes.',
-                        keySkills:{
-                            title:'Key Skills',
-                            development:'- Web development: JavaScript, Shopify Liquid, HTML, CSS, Node.js',
-                            admin:'- Administration: Excel, Bling ERP',
-                            marketing:'- Marketing: Meta Business (Facebook/Instagram), Google Ads',
-                            design:'- Design: Adobe Photoshop, CorelDraw, Adobe Premiere'
-                        }
+                },
+            profile: {
+                "summary": "At Prosegur, I build BI solutions, business applications and mobile apps that help teams identify risks, prioritize action and track operational performance and contract profitability.",
+                "education": "Computer Engineering · UNIVESP · 2024–2029",
+                "jobs": [
+                    {
+                        "period": "10/2025 – Present",
+                        "role": "Junior BI Analyst",
+                        "company": "Grupo Prosegur",
+                        "contributions": [
+                            {
+                                "title": "Business intelligence",
+                                "text": "I combine operational, sales and financial data in Power BI. With relational models, Power Query and DAX measures, managers can compare costs, margins and NPS across clients and corporate groups. Historical trends and risk ratings help them decide which contracts need attention."
+                            },
+                            {
+                                "title": "Applications and automation",
+                                "text": "I build mobile apps in React Native and business applications in Power Apps. I centralized assessments by client and site in SharePoint and automated alerts for supervisors and workplace safety teams. With Dataverse and Power Automate, I standardized contract communications and follow-ups."
+                            },
+                            {
+                                "title": "Data engineering and integration",
+                                "text": "I automated data collection from business systems with Python, Selenium and APIs. I build ETL pipelines with Pandas and SQL to provide consistent data for BI teams and integrate Microsoft 365 services through Microsoft Graph."
+                            },
+                            {
+                                "title": "Software and infrastructure",
+                                "text": "I build APIs with FastAPI and PostgreSQL, design application infrastructure on Azure and automate releases through CI/CD pipelines."
+                            }
+                        ]
+                    },
+                    {
+                        "period": "06/2025 – 10/2025",
+                        "role": "Workforce Analyst · Sr.",
+                        "company": "Grupo Prosegur",
+                        "description": "I built Python ETL workflows and digitized internal processes with Power Platform."
+                    },
+                    {
+                        "period": "03/2025 – 06/2025",
+                        "role": "Workforce Analyst · Mid",
+                        "company": "Grupo Prosegur",
+                        "description": "I automated web data collection with Python and built tools for operations teams."
+                    },
+                    {
+                        "period": "06/2024 – 03/2025",
+                        "role": "Workforce Analyst · Jr.",
+                        "company": "Grupo Prosegur",
+                        "description": "I built Power BI dashboards and automated recurring tasks with Python."
+                    },
+                    {
+                        "period": "06/2022 – 02/2023",
+                        "role": "E-commerce Analyst",
+                        "company": "NATIVEG",
+                        "description": "I implemented the store with Shopify Liquid, integrated checkout via API and set up billing and logistics in Bling ERP."
                     }
-                }
+                ],
+                "skills": [
+                    "Data and BI",
+                    "Automation and integration",
+                    "Backend and cloud",
+                    "Web and mobile"
+                ]
             },
-
             skill:{
                 title:'Skills',
                 programmingLanguages:{
@@ -84,20 +127,6 @@ const messages = {
                     }
                 }
             },
-
-            projects:{
-                title:'Projects',
-                nativeg:{
-                    title:'NATIVEG',
-                    description:'E-commerce developed for the cosmetics brand NATIVEG, with the aim of enabling online marketing and as a "reception" for new customers'
-                },
-                datahash:{
-                    title:'DataHash',
-                    description:'Institutional website, in this project we seek to translate DataHash expertise and excellence in data analysis into a solid and informative online presence, highlighting its presence in the sector'
-                }
-
-            },
-
 
             contact:{
                 title:'Contact',

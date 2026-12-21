@@ -1,0 +1,15 @@
+.history, .cards, .intro {
+  color: #e5e7eb;
+  max-width: 960px;
+  margin: auto;
+  line-height: 1.55;
+  font-family: Gabarito, sans-serif;
+}
+.intro { max-width: 620px; text-align: center; padding: 16px; }
+.history h2 { text-align: center; font-size: 25px; font-weight: bold; padding: 24px; }
+.history article { border-left: 2px solid #399d73; padding: 0 20px 24px; }
+.history small, .cards small, .intro small { color: #83e3b1; font-size: 15px; }
+.history h3, .cards h3 { font-size: 20px; font-weight: bold; color: white; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(250px,100%),1fr)); gap: 16px; width: 100%; margin-bottom: 28px; }
+.cards article { background: #181c1a; border: 1px solid #34463e; border-radius: 12px; padding: 20px; }
+.cards p { margin: 8px 0; }

@@ -170,7 +170,7 @@ const HeaderComponent = ({black}) => {
                             <a href='#projects'><li>{ i18next.t('headerMenu.projects')}</li></a>
                             <a href='#experience'><li>{ i18next.t('headerMenu.experience')}</li></a>
                             <a href='#skills'><li>{ i18next.t('headerMenu.skills')}</li></a>
-                            <a href='https://raw.githubusercontent.com/nathanzd/resume/218a7396cbc1451b8c52eaa6eed63f5edf942540/Resume_Nathan.pdf' download='Resume_Nathan.pdf'><li>{ i18next.t('headerMenu.resume')}</li></a>
+                            <a href='./curriculo.html' target='_blank' rel='noopener'><li>{ i18next.t('headerMenu.resume')}</li></a>
                             <a href='#contact'><li>{ i18next.t('headerMenu.contact')}</li></a>
                         </ul>
                     </div>
@@ -246,7 +246,7 @@ const HeaderComponent = ({black}) => {
                     </a>
                 </div>
                 <div className={`${styles.menuItem}`}>
-                    <a href='https://raw.githubusercontent.com/nathanzd/resume/218a7396cbc1451b8c52eaa6eed63f5edf942540/Resume_Nathan.pdf' download='Resume_Nathan.pdf'>
+                    <a href='./curriculo.html' target='_blank' rel='noopener'>
                     { i18next.t('headerMenu.resume')}
                         {/*<img src={logo} className={`${styles.logoimg}`} alt='Movies'/>*/}
                     </a>

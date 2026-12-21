@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ schema.name }} | Nathanzd</title>
+<meta name="description" content="{{ schema.description }}">
+<link rel="canonical" href="{{ schema.url }}">
+<meta property="og:title" content="{{ schema.name }} | Nathanzd">
+<meta property="og:description" content="{{ schema.description }}">
+<meta property="og:url" content="{{ schema.url }}">
+<meta property="og:type" content="{{ 'article' if post else 'website' }}">
+<script type="application/ld+json">{{ schema|tojson }}</script>
+<link rel="stylesheet" href="{{ base }}blog.css">
+</head>
+<body>
+<header>
+<a class="brand" href="{{ base }}../">nathanzd</a>
+<nav><a href="{{ base }}" aria-current="{{ 'true' if not post else 'false' }}">Blog</a>
+<a href="{{ base }}../">Portfólio</a>
+<a class="contact" href="{{ base }}../#contact">Contato</a></nav>
+</header>
+<main>
+{% macro meta(p) %}
+<div class="meta">{{ p.kind }} · {{ p.topic }} <time datetime="{{ p.date }}">{{ p.date.strftime('%d/%m/%Y') }}</time></div>
+{% endmacro %}
+{% if post %}
+<article>
+<a href="../">← Todas as publicações</a>
+{{ meta(post) }}
+<h1>{{ post.title }}</h1>
+<p class="intro">{{ post.description }}</p>
+<a class="author" href="../../">Nathan Ferreira · @nathanzd</a>
+<div class="body">{{ post.html|safe }}</div>
+</article>
+{% else %}
+<div class="hero">
+<div><h1>Blog<span>_</span></h1>
+<p>Dados, automação e software<br>por <a href="../">Nathan Ferreira</a>.</p></div>
+<svg viewBox="0 0 160 78" aria-hidden="true" shape-rendering="crispEdges">
+{% for i in range(78) %}
+<rect x="{{ (i*47)%159 }}" y="{{ (i*i*7+13*i)%53 }}" width="0.8" height="0.8" fill="{{ ['#555','#888','#eee'][i%3] }}"/>
+{% endfor %}
+<path fill="#fafafa" d="M98 9h10v2h4v2h2v3h2v11h-2v3h-3v2H96v-2h-3v-3h-2V16h2v-3h2v-2h3z"/>
+{% for layer in range(3) %}
+<g fill="{{ ['#777','#393939','#161616'][layer] }}">
+{% for x in range(160) %}
+{% set y = (44 + layer*12 - ((x+layer*32)%67-33)|abs*0.55 + ((x*19)%7)//3 + ((x//5*7)%5))|int %}
+<rect x="{{ x }}" y="{{ y }}" width="1" height="{{ 78-y }}"/>
+{% endfor %}
+</g>
+{% endfor %}
+{% for x in [4,11,16,31,53,57,121,129,141,145,154] %}
+<path transform="translate({{ x }} {{ 60-x%12 }})" fill="#090909" d="M0 0h1v4h1v3h1v3H2v2h2v3h1v3H1v13h-1V18h-4v-3h1v-3h2v-2h-1V7h1V4h1z"/>
+{% endfor %}
+</svg>
+</div>
+<div class="filters" hidden>
+{% for label in ['Tudo','Artigos','Notícias'] %}<button aria-pressed="{{ 'true' if loop.first else 'false' }}" data-kind="{{ ['', 'Artigo', 'Notícia'][loop.index0] }}">{{ label }}</button>{% endfor %}
+</div>
+{% for p in posts %}
+<a class="entry" data-type="{{ p.kind }}" href="{{ p.slug }}/">
+{{ meta(p) }}
+<div><h2>{{ p.title }}</h2><p>{{ p.description }}</p></div><span aria-hidden="true">↗</span>
+</a>
+{% endfor %}
+<p id="empty" hidden>Nenhuma publicação nesta categoria.</p>
+<script>
+const filters = document.querySelector('.filters');
+filters.hidden = false;
+filters.onclick = event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  for (const item of filters.children) item.setAttribute('aria-pressed', item === button);
+  for (const entry of document.querySelectorAll('.entry'))
+    entry.hidden = !!button.dataset.kind && entry.dataset.type !== button.dataset.kind;
+  document.querySelector('#empty').hidden = !!document.querySelector('.entry:not([hidden])');
+};
+</script>
+{% endif %}
+</main>
+<footer><a href="{{ base }}../">Nathan Ferreira</a><a href="https://github.com/nathanzd">GitHub ↗</a><a href="https://www.linkedin.com/in/nathanzd/">LinkedIn ↗</a></footer>
+</body></html>

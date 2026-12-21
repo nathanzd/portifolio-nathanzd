@@ -2,13 +2,13 @@ import './globals.css'
 
 
 export const metadata = {
-  title: 'Nathan Ferreira',
-  description: 'My web resume',
+  title: 'Nathan Ferreira (Nathanzd) | Dados, automação e software',
+  description: 'Nathan Ferreira | BI, automação e desenvolvimento de software com Python, SQL e Power Platform em São Paulo.',
 }
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <body >{children}</body>
     </html>
   )

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Currículo de Nathan Ferreira para vagas em Dados, Automação, BI e Engenharia de Dados." />
+  <title>Nathan Ferreira | Currículo ATS</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap");
+
+    :root {
+      --text: #122133;
+      --muted: #3f5570;
+      --line: #cddced;
+      --bg: #eef5ff;
+      --paper: #ffffff;
+      --accent: #0f4c81;
+      --accent-soft: #e9f3ff;
+      --shadow: 0 20px 50px rgba(15, 45, 78, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Manrope", "Segoe UI", sans-serif;
+      line-height: 1.55;
+      font-size: 15px;
+    }
+
+    main {
+      max-width: 940px;
+      margin: 28px auto;
+      padding: 34px 32px 44px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 36px;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    .headline {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    header {
+      position: relative;
+      padding: 20px 20px 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: linear-gradient(120deg, rgba(15, 76, 129, 0.1), rgba(255, 255, 255, 0));
+    }
+
+    .contact {
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .contact li {
+      margin: 0;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fbfdff;
+      font-size: 13px;
+    }
+
+    section {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      line-height: 1.3;
+    }
+
+    .meta {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    li {
+      margin: 0 0 5px;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .keywords {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px dashed #b7cde4;
+      background: var(--accent-soft);
+    }
+
+    article {
+      margin-top: 12px;
+      padding: 12px 12px 10px;
+      border-left: 3px solid #b8d1ea;
+      background: #fbfdff;
+      border-radius: 10px;
+    }
+
+    article:first-of-type {
+      margin-top: 6px;
+      border-left-color: var(--accent);
+      background: #f3f9ff;
+    }
+
+    a {
+      color: #0b5e92;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    @page {
+      size: A4;
+      margin: 11mm 10mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body {
+        font-size: 12px;
+        background: #fff;
+        line-height: 1.42;
+      }
+
+      main {
+        max-width: none;
+        padding: 0;
+        margin: 0;
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        background: #fff;
+      }
+
+      header {
+        border-radius: 0;
+        border-left: 0;
+        border-right: 0;
+        border-top: 0;
+        background: transparent;
+        padding: 0 0 8px;
+      }
+
+      .contact {
+        display: block;
+        margin-top: 8px;
+      }
+
+      .contact li {
+        display: block;
+        padding: 0;
+        margin: 0 0 2px;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+      }
+
+      section {
+        break-inside: auto;
+        margin-top: 12px;
+        padding-top: 8px;
+      }
+
+      article {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        border-radius: 0;
+        border-left-width: 2px;
+        background: transparent;
+        margin-top: 8px;
+        padding: 8px 0 6px 8px;
+      }
+
+      .keywords {
+        border: 0;
+        background: transparent;
+        padding: 0;
+        margin-top: 8px;
+      }
+
+      h2,
+      h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      p,
+      li {
+        orphans: 3;
+        widows: 3;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+    }
+
+    @media (max-width: 700px) {
+      main {
+        margin: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 20px 16px 28px;
+      }
+
+      h1 {
+        font-size: 30px;
+      }
+
+      .contact {
+        display: block;
+      }
+
+      .contact li {
+        margin: 0 0 7px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Nathan Ferreira</h1>
+      <p class="headline">Business Intelligence | Engenharia de Dados | Automação de Processos | Desenvolvimento de Software</p>
+      <ul class="contact">
+        <li>Localização: São Paulo, SP, Brasil</li>
+        <li>E-mail: <a href="mailto:nathan.fe.dias@gmail.com">nathan.fe.dias@gmail.com</a></li>
+        <li>LinkedIn: <a href="https://www.linkedin.com/in/nathanzd">www.linkedin.com/in/nathanzd</a></li>
+        <li>Portfólio: <a href="https://nathanzd.github.io/portifolio-nathanzd/">nathanzd.github.io/portifolio-nathanzd/</a></li>
+      </ul>
+    </header>
+
+    <section aria-label="Resumo profissional">
+      <h2>Resumo Profissional</h2>
+      <p>
+        Atuo na transformação digital do Grupo Prosegur, da integração de dados ao desenvolvimento de soluções de Business Intelligence, aplicações corporativas e aplicativos móveis.
+        Minhas soluções ajudam gestores a avaliar a rentabilidade de contratos e identificar riscos na carteira de clientes. Para as equipes operacionais, centralizei avaliações e automatizei alertas, reduzindo a dependência de controles manuais.
+      </p>
+      <p class="keywords">
+        Palavras-chave: Desenvolvimento Backend, Python, FastAPI, APIs REST, PostgreSQL, SQL, Desenvolvimento Mobile, React Native,
+        Arquitetura de Infraestrutura, Microsoft Azure, DevOps, CI/CD, GitHub Actions, Engenharia de Dados, ETL, Pandas,
+        Business Intelligence, Modelagem de Dados, Power BI, DAX, Power Query, Dataverse, Power Platform, Power Apps, Power Automate, SharePoint,
+        Selenium, Microsoft Graph API, Integração de Sistemas, Automação de Processos, Indicadores de Desempenho, Análise de Rentabilidade, NPS, Transformação Digital.
+      </p>
+    </section>
+
+    <section aria-label="Formação acadêmica">
+      <h2>Formação Acadêmica</h2>
+      <h3>Univesp Oficial</h3>
+      <p class="meta">Engenharia de Computação | Jul 2024 - Jul 2029</p>
+    </section>
+
+    <section aria-label="Experiência profissional">
+      <h2>Experiência Profissional</h2>
+
+      <article>
+        <h3>Grupo Prosegur | Analista de Business Intelligence JR</h3>
+        <p class="meta">Out 2025 - Atual | São Paulo, Brasil</p>
+        <ul>
+          <li>Desenvolvo soluções de BI que permitem comparar custos, margens, rentabilidade e satisfação (NPS) por cliente e grupo econômico. Consolido dados operacionais, financeiros e comerciais com Power Query e crio modelos relacionais e medidas DAX no Power BI.</li>
+          <li>Criei indicadores de tendência e regras de classificação de risco para ajudar gestores a priorizar contratos conforme o desempenho histórico, a vigência e os sinais de insatisfação dos clientes.</li>
+          <li>Desenvolvo aplicativos móveis com React Native e aplicações corporativas com Power Apps. Centralizei avaliações por cliente e unidade no SharePoint e automatizei alertas para a supervisão e a segurança do trabalho.</li>
+          <li>Padronizei o envio de comunicados de reajuste e o acompanhamento de pendências com Dataverse e Power Automate, reduzindo controles manuais na gestão de contratos.</li>
+          <li>Automatizei a coleta de dados com Python, Selenium e APIs. Desenvolvo pipelines ETL com Pandas e SQL para padronizar os dados usados em análises e integro sistemas via Microsoft Graph API.</li>
+          <li>Desenvolvo APIs com FastAPI e PostgreSQL, projeto a infraestrutura no Microsoft Azure e automatizo a entrega de versões com fluxos de integração e entrega contínuas (CI/CD).</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>Grupo Prosegur | Analista Controle Mão de Obra SR</h3>
+        <p class="meta">Jun 2025 - Out 2025 | São Paulo, Brasil</p>
+        <ul>
+          <li>Atuação estratégica na otimização de processos operacionais e sistemas internos.</li>
+          <li>Desenvolvimento de rotinas ETL com Python para tratamento e análise de dados.</li>
+          <li>Criação de automações e scripts para ganho de eficiência operacional.</li>
+          <li>Implementação de soluções com Power Platform para digitalização de processos.</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>Grupo Prosegur | Analista Controle Mão de Obra PL</h3>
+        <p class="meta">Mar 2025 - Jun 2025 | São Paulo, Brasil</p>
+        <ul>
+          <li>Suporte estratégico e melhoria contínua de processos.</li>
+          <li>Desenvolvimento de automações com Python e Web Scraping.</li>
+          <li>Criação de soluções corporativas com Power Platform.</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>Grupo Prosegur | Analista Controle Mão de Obra JR</h3>
+        <p class="meta">Jun 2024 - Mar 2025 | Brasil</p>
+        <ul>
+          <li>Desenvolvimento de dashboards interativos em Power BI.</li>
+          <li>Automação de tarefas operacionais com Python.</li>
+          <li>Criação de soluções low-code para áreas de negócio.</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>NATIVEG | Analista de E-commerce</h3>
+        <p class="meta">Jun 2022 - Fev 2023 | Arujá, SP, Brasil</p>
+        <ul>
+          <li>Implementação de plataforma e-commerce com customizações via Shopify Liquid.</li>
+          <li>Desenvolvimento de integrações com APIs e sistemas externos.</li>
+          <li>Estruturação de processos de faturamento, logística e ERP (Bling).</li>
+          <li>Atuação em marketing digital com Meta Ads e Google Ads.</li>
+          <li>Criação de funcionalidades personalizadas para checkout e gestão comercial.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section aria-label="Competências técnicas">
+      <h2>Competências Técnicas</h2>
+      <ul>
+        <li>Linguagens e Programação: Python, JavaScript, ReactJS, React Native, FastAPI, SQL, PostgreSQL, Shopify Liquid</li>
+        <li>Dados e BI: ETL, modelagem relacional, Power BI, DAX, Power Query, Dataverse, análise de rentabilidade e NPS</li>
+        <li>Automação: Selenium, PyAutoGui, Web Scraping, Automação de Processos</li>
+        <li>Power Platform: Power Apps, Power Automate, SharePoint</li>
+        <li>Infraestrutura e DevOps: Microsoft Azure, CI/CD</li>
+        <li>Integrações: APIs REST, Microsoft Graph API, Integração de Sistemas</li>
+        <li>Melhoria Contínua: Otimização de Processos, Transformação Digital</li>
+      </ul>
+    </section>
+
+    <section aria-label="Idiomas e certificações">
+      <h2>Idiomas e Certificações</h2>
+      <ul>
+        <li>Português: Nativo/Bilíngue</li>
+        <li>Inglês: Proficiência Profissional Completa</li>
+        
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,52 +1,18 @@
-import React from 'react'
-import styles from './ExperienceTable.module.css'
-import logoNativeg from '../../../images/logoNativeg.jpg'
-import i18next from 'i18next'
-const ExperienceTable = () => {
+import { i18next } from "../../translate/i18n";
+import styles from "../../page.module.css";
+
+export default function ExperienceTable() {
+  const jobs = i18next.t("profile.jobs", { returnObjects: true });
   return (
-    <div>
-        <table className={`${styles.ExperienceTable}`}>
-        <thead>
-            <th colspan="1" className={`${styles.ExperienceHeader}`}><center><h1 style={{fontSize:'25px'}}>{ i18next.t('workExperience.title')}</h1></center></th>
-        </thead>
-        <tbody>
-            <tr className={`${styles.ExperienceRow}`}>
-                
-                <td className={`${styles.workDescription}`}>
-                    <div className={`${styles.companyDescription}`}>
-                        
-                        {/*<img className={`${styles.companyLogo}`} src={logoNativeg.src}/>*/}
-                    
-                    <p><b><a href='https://nativeg.com.br'>{ i18next.t('workExperience.nativeg.companyName')}</a></b></p>
-                    <small style={{color:'white'}}><b>06/2022 - 02/2023</b></small>
-                    <p>{ i18next.t('workExperience.nativeg.office')}</p>
-                </div>
-                    <div>
-                        <p>
-                           <b>{ i18next.t('workExperience.nativeg.description.title')}</b><br/>
-                            <br/>
-
-                            { i18next.t('workExperience.nativeg.description.mainText')}
-
-                            <br/><br/>
-
-                            <b>{ i18next.t('workExperience.nativeg.description.keySkills.title')}</b><br/>
-
-                            { i18next.t('workExperience.nativeg.description.keySkills.development')}<br/>
-
-                            { i18next.t('workExperience.nativeg.description.keySkills.admin')}<br/>
-                            { i18next.t('workExperience.nativeg.description.keySkills.marketing')}<br/>
-                            { i18next.t('workExperience.nativeg.description.keySkills.design')}<br/>
-                        </p>
-                    </div>
-                </td>
-            </tr>
-        </tbody>
-        
-  </table>
-    </div>
-    
-  )
+    <section className={styles.history}>
+      <h2>{i18next.t("workExperience.title")}</h2>
+      {jobs.map(job => (
+        <article key={job.period}>
+          <small>{job.company} · {job.period}</small>
+          <h3>{job.role}</h3>
+          <p>{job.description}</p>
+        </article>
+      ))}
+    </section>
+  );
 }
-
-export default ExperienceTable

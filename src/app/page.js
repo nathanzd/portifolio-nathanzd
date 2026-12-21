@@ -1,99 +1,96 @@
-"use client"
-import ExperienceTable from "./Components/ExperienceTable/ExperienceTable";
-import HeaderComponent from "./Components/HeaderComponent/HeaderComponent";
-import LettersDropdownMatrix from "./Components/LettersDropdownMatrix/LettersDropdownMatrix";
-import React from 'react';
-import GridList from "./Components/GridListLanguages/GridList";
-import GridListFrameworks from "./Components/GridListFrameworks/GridListFrameworks";
-import GridListDatabases from "./Components/GridListDatabases/GridListDatabases";
-import styles from './page.module.css'
-import "react-responsive-carousel/lib/styles/carousel.min.css"; // requires a loader
+"use client";
+import { useState, useEffect } from "react";
+import Image from "next/image";
+import portrait from "../images/nathan.png";
+import Script from "next/script";
+import { messages } from "./translate/languages";
+import Matrix from "./Components/LettersDropdownMatrix/LettersDropdownMatrix";
 import ProjectCarrousel from "./Components/ProjectCarrousel/ProjectCarrousel";
+import config from "./projects.json";
 import { ContactComponent } from "./Components/ContactComponent/ContactComponent";
-import { i18next } from "./translate/i18n";
+
+const { projects } = config;
+const stacks = [
+  "Python, Pandas, SQL, ETL, Power BI, DAX, Power Query",
+  "Selenium, Power Apps, Power Automate, SharePoint, Dataverse, Microsoft Graph",
+  "FastAPI, Flask, PostgreSQL, Docker, Azure, CI/CD, GitHub Actions",
+  "JavaScript, TypeScript, React, React Native, Node.js, Shopify Liquid"
+];
 
 export default function Home() {
-  const [blackHeader,setBlackHeader]=React.useState(false);
-  const text1='Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industrys standard dummy text ever since the 1500s'
-  //document.querySelector('html').style.filter = 'invert(90%)'
-  React.useEffect(()=>{
-    //document.querySelector('html').style.filter = 'invert(90%)'
-    const scrollListener=()=>{
-        if(window.scrollY > 10){
-            setBlackHeader(true);
-        }else{
-            setBlackHeader(false)
-        }
-    }
-    window.addEventListener('scroll',scrollListener)
-
-    return ()=>{
-        window.removeEventListener('scroll',scrollListener)
-    }
-
-    },[])
-  return (
-   <body>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2GCC51TB88"></script>
-    <script>
+  const [lang, setLang] = useState("pt");
+  useEffect(() => {
+    const saved = localStorage.getItem("i18nextLng")?.slice(0, 2);
+    if (Object.hasOwn(messages, saved)) setLang(saved);
+  }, []);
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+  const { headerMenu: menu, profile, title, contact } = messages[lang].translations;
+  return <>
+    <Script src="https://www.googletagmanager.com/gtag/js?id=G-2GCC51TB88"/>
+    <Script id="analytics">{`
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments)}
       gtag('js', new Date());
-
       gtag('config', 'G-2GCC51TB88');
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800;900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet"/>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,0,0" />
-    <HeaderComponent black={blackHeader}/>
-    
-    <div>
-      <LettersDropdownMatrix/>
-      <div style={{display:'flex',alignItems:'center',justifyContent:'center',height:500}}>
-        <div style={{display:'flex',alignItems:'center',justifyContent:'flex-start',flexDirection:'column'}}>
-          <h1 id="nathan_title" >{ i18next.t('title.developer')}</h1>
-          <h1 id='nathan_software'>{ i18next.t('title.office')}</h1>
-        </div>
-        
+    `}</Script>
+    <header><nav>
+      <a className="brand" href="#top">nathanzd</a>
+      <div className="links">
+        {["experience","skills","projects","contact"].filter(id => id !== "projects" || projects.length).map(id =>
+          <a key={id} href={"#"+id}>{menu[id]}</a>)}
+        <a href="./blog/" hrefLang="pt-BR">Blog</a>
       </div>
-    </div>
-    <div style={{background:'linear-gradient(0deg, rgba(16,16,16,1) 0%, rgba(16,16,16,1) 70%, rgba(255,255,255,0) 100%)',display:"flex",
-  alignItems:'center',justifyContent:'center'}}>
-      <div id="experience" style={{width:'90%'}}>
-        <ExperienceTable/>
-      </div>
-      
-    </div>
-
-
-    <div style={{background:'#101010',}}>
-      
-      
-      <div style={{background:'rgba(16,16,16,1)',width:'100%'}}>
-        <div style={{display:'flex',justifyContent:'center',flexDirection:'column',padding:'20px 30px'}}>
-          <center><h1 id="skills" style={{color:'white',fontWeight:'bold',fontSize:'25px',padding:'20px 30px'}}>{ i18next.t('skill.title')}</h1></center>
-          <GridList/>
-          <GridListFrameworks/>
-          <GridListDatabases/>
-          {/*<GridListDesign/>*/}
-        </div>
-        <div id="projects" style={{padding:'20px 15px'}}>
-          <div><center><h1 style={{fontSize:25,color:'white',fontWeight:'bold',padding:'20px 30px'}}>{ i18next.t('projects.title')}</h1></center></div>
-          <div className={`${styles.carrousel}`} style={{display:'flex',overflow:'hidden'}}>
-           <ProjectCarrousel/>
+      <select aria-label="Idioma / Language" value={lang} onChange={event => {
+        localStorage.setItem("i18nextLng", event.target.value);
+        setLang(event.target.value);
+      }}>
+        <option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option>
+      </select>
+      <a className="resume" href="./curriculo.html" target="_blank" rel="noopener">{menu.resume} ↗</a>
+    </nav></header>
+    <main>
+      <div id="top">
+        <Matrix/>
+        <div className="heading">
+          <Image className="portrait" src={portrait} alt={title.developer} priority unoptimized />
+          <h1>{title.developer}</h1>
+          <p>{title.office}</p>
+          <div className="actions"><a href="#contact">{menu.contact}</a>
+            <a href="https://github.com/nathanzd">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/nathanzd/">LinkedIn ↗</a>
           </div>
-          
         </div>
-        
       </div>
-      <ContactComponent/>
-      
-     
-    </div>
-
-   
-    
-   </body>
-  )
+      <section id="experience">
+        <h2>{menu.experience}</h2>
+        <div>
+          <p className="summary">{profile.summary}</p>
+          <p className="education">{profile.education} · São Paulo, SP</p>
+          {profile.jobs.map(job => <article key={job.period}>
+            <small>{job.company} · {job.period}</small>
+            <h3>{job.role}</h3>
+            {job.contributions ? job.contributions.map(item => (
+              <div key={item.title}>
+                <h4>{item.title}</h4>
+                <p>{item.text}</p>
+              </div>
+            )) : <p>{job.description}</p>}
+          </article>)}
+        </div>
+      </section>
+      <section id="skills">
+        <h2>{menu.skills}</h2>
+        <div>{stacks.map((stack,i) => <article key={stack}>
+          <h3>{profile.skills[i] || "Web"}</h3><p>{stack}</p>
+        </article>)}</div>
+      </section>
+      {projects.length > 0 && <section id="projects"><h2>{menu.projects}</h2><ProjectCarrousel lang={lang}/></section>}
+      <section id="contact">
+        <div><h2>{menu.contact}</h2>
+          <a href="mailto:nathan.fe.dias@gmail.com">nathan.fe.dias@gmail.com</a>
+        </div>
+        <ContactComponent labels={contact.contactForm}/>
+      </section>
+    </main>
+  </>;
 }

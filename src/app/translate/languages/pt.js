@@ -6,40 +6,83 @@ const messages = {
                 projects:'Projetos',
                 experience:'Experiência',
                 skills:'Habilidades',
-                resume:'Curriculo',
+                resume:'Currículo',
                 contact:'Contato'
             },
 
 
             title:{
                 developer:'Nathan Ferreira',
-                office:'Desenvolvedor Full-stack'
+                office:'Dados, automação e software'
             },
 
 
             workExperience:{
                 title:'Experiência',
-                nativeg:{
-                    companyName:'NATIVEG',
-                    office:'Analista de E-commerce',
-                    description:{
-                        title:'Desenvolvimento/Operacional',
-                        mainText:'Na área de Desenvolvimento/Operacional, alcancei resultados significativos implementando o sistema e-commerce, desenvolvi funcionalidades como (Calculo de frete no carrinho, Sincronização de cupons com plataforma de checkout externo entre outros) usando Shopify Liquid e integrações via APIs. Na operação, configurei o ERP Bling preenchendo dados tecnicos dos produtos, assim como a configuração de CFOPs e impostos com auxilio da contabilidade, gerenciei integrações e estabeleci processos de faturamento e logística.',
-                        keySkills:{
-                            title:'Habilidades-chave',
-                            development:'- Desenvolvimento Web: JavaScript, Shopify Liquid, HTML, CSS, Node.js',
-                            admin:'- Administração: Excel, Bling ERP',
-                            marketing:'- Marketing: Meta Business (Facebook/Instagram), Google Ads',
-                            design:'- Design: Adobe Photoshop, CorelDraw, Adobe Premiere'
-                        }
+                },
+            profile: {
+                "summary": "Na Prosegur, desenvolvo soluções de BI, aplicações corporativas e apps móveis que ajudam as equipes a identificar riscos, priorizar ações e acompanhar o desempenho das operações e a rentabilidade dos contratos.",
+                "education": "Engenharia de Computação · UNIVESP · 2024–2029",
+                "jobs": [
+                    {
+                        "period": "10/2025 – Atual",
+                        "role": "Analista de BI Júnior",
+                        "company": "Grupo Prosegur",
+                        "contributions": [
+                            {
+                                "title": "Inteligência de negócios",
+                                "text": "Integro dados operacionais, comerciais e financeiros no Power BI. Com modelos relacionais, Power Query e medidas DAX, permito que gestores comparem custos, margens e NPS por cliente e grupo econômico. As séries históricas e a classificação por criticidade ajudam a identificar tendências e decidir quais contratos exigem atenção."
+                            },
+                            {
+                                "title": "Aplicações e automação",
+                                "text": "Desenvolvo aplicativos móveis em React Native e aplicações corporativas em Power Apps. Centralizei avaliações por cliente e unidade no SharePoint e automatizei alertas para supervisores e equipes de segurança do trabalho. Com Dataverse e Power Automate, padronizei comunicações contratuais e o acompanhamento de pendências."
+                            },
+                            {
+                                "title": "Engenharia de dados e integrações",
+                                "text": "Automatizei a coleta de dados em sistemas corporativos com Python, Selenium e APIs. Crio pipelines ETL com Pandas e SQL para que as equipes de BI trabalhem com dados padronizados e integro serviços do Microsoft 365 via Microsoft Graph."
+                            },
+                            {
+                                "title": "Software e infraestrutura",
+                                "text": "Desenvolvo APIs com FastAPI e PostgreSQL, projeto a infraestrutura das aplicações no Azure e automatizo a entrega de novas versões com pipelines de CI/CD."
+                            }
+                        ]
+                    },
+                    {
+                        "period": "06/2025 – 10/2025",
+                        "role": "Analista de Controle de Mão de Obra · Sr.",
+                        "company": "Grupo Prosegur",
+                        "description": "Criei rotinas de ETL em Python e digitalizei processos internos com Power Platform."
+                    },
+                    {
+                        "period": "03/2025 – 06/2025",
+                        "role": "Analista de Controle de Mão de Obra · Pleno",
+                        "company": "Grupo Prosegur",
+                        "description": "Automatizei a coleta de dados na web com Python e desenvolvi soluções para as equipes operacionais."
+                    },
+                    {
+                        "period": "06/2024 – 03/2025",
+                        "role": "Analista de Controle de Mão de Obra · Jr.",
+                        "company": "Grupo Prosegur",
+                        "description": "Criei painéis no Power BI e automatizei tarefas recorrentes em Python."
+                    },
+                    {
+                        "period": "06/2022 – 02/2023",
+                        "role": "Analista de E-commerce",
+                        "company": "NATIVEG",
+                        "description": "Implementei a loja em Shopify Liquid, integrei o checkout por API e organizei o faturamento e a logística no ERP Bling."
                     }
-                }
+                ],
+                "skills": [
+                    "Dados e BI",
+                    "Automação e integração",
+                    "Backend e nuvem",
+                    "Web e mobile"
+                ]
             },
-
             skill:{
                 title:'Habilidades',
                 programmingLanguages:{
-                    title:'Linguagems de programação',
+                    title:'Linguagens de programação',
                     javascript:{
                         title:'JavaScript ES6+',
                         description:'Linguagem de programação essencial para desenvolvimento web e aplicações interativas.'
@@ -84,20 +127,6 @@ const messages = {
                     }
                 }
             },
-
-            projects:{
-                title:'Projetos',
-                nativeg:{
-                    title:'NATIVEG',
-                    description:'E-commerce desenvolvido para a marca de cosméticos NATIVEG, com o objetivo de possibilitar a comercialização online e como uma "recepção" para novos clientes'
-                },
-                datahash:{
-                    title:'DataHash',
-                    description:'Website institucional, neste projeto buscamos traduzir a expertise e excelência da DataHash em análise de dados para uma presença online sólida e informativa, destacando sua presença no setor'
-                }
-
-            },
-
 
             contact:{
                 title:'Contato',
