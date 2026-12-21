@@ -40,7 +40,9 @@ pre{overflow:auto;padding:20px;background:#191919;font-size:16px}
 .body img,.cover,.thumb{display:block;max-width:100%;height:auto;border-radius:8px}
 .body img{margin:28px auto}
 .cover{width:100%;margin-bottom:32px}
-.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;align-self:center}
+.entry>div{min-width:0;overflow-wrap:anywhere}
+.thumb{width:100%;aspect-ratio:16/9;overflow:hidden;align-self:center}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover}
 .illustrated .meta{margin-bottom:12px}
 .illustrated time{display:inline;margin-left:14px}
 .entry:focus-visible{outline:2px solid white;outline-offset:4px}
@@ -53,7 +55,7 @@ footer a:first-child{margin-right:auto}
  .contact{padding:6px 10px}
  .hero{display:block;padding:32px 0 15px}
  .hero svg{width:100%;display:block;margin-top:12px}
- .entry{grid-template-columns:1fr auto;gap:14px;padding:26px 0}
+ .entry{grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:26px 0}
  .thumb{grid-column:1/-1}
  .illustrated time{float:none;margin-left:8px}
  .meta{grid-column:1/-1;font-size:19px}

@@ -18,7 +18,7 @@
 <meta name="twitter:image:alt" content="{{ post.cover_alt }}">
 {% endif %}
 <script type="application/ld+json">{{ schema|tojson }}</script>
-<link rel="stylesheet" href="{{ base }}blog.css">
+<link rel="stylesheet" href="{{ base }}{{ stylesheet }}">
 </head>
 <body>
 <header>
@@ -71,7 +71,7 @@
 {% for p in posts %}
 <a class="entry{% if p.cover %} illustrated{% endif %}" data-type="{{ p.kind }}" href="{{ p.slug }}/">
 {% if p.cover %}
-<img class="thumb" src="{{ p.thumb }}" alt="" width="640" height="360" loading="lazy">
+<div class="thumb"><img src="{{ p.thumb }}" alt="" width="640" height="360" loading="lazy"></div>
 {% else %}{{ meta(p) }}{% endif %}
 <div>{% if p.cover %}{{ meta(p) }}{% endif %}<h2>{{ p.title }}</h2><p>{{ p.description }}</p></div><span aria-hidden="true">↗</span>
 </a>

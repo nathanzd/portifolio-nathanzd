@@ -43,6 +43,18 @@ class BlogImages(unittest.TestCase):
         self.assertIn(b'thumbs/capa.jpg.webp', client.get("/blog/").data)
         self.assertEqual(client.get("/blog/images/teste.md").status_code, 404)
 
+    def test_stylesheet_changes_with_content(self):
+        first = app.stylesheet()
+        with (app.ROOT / "blog.css").open("ab") as css:
+            css.write(b"\n/* changed */")
+        app.export()
+        current = app.stylesheet()
+        self.assertNotEqual(first, current)
+        blog = app.OUT / "blog"
+        self.assertEqual((blog / current).read_bytes(), (app.ROOT / "blog.css").read_bytes())
+        self.assertIn(f'href="./{current}"', (blog / "index.html").read_text(encoding="utf8"))
+        self.assertIn(f'href="../{current}"', (blog / "teste/index.html").read_text(encoding="utf8"))
+
     def test_missing_image(self):
         (app.IMAGES / "detalhe.png").unlink()
         with self.assertRaisesRegex(ValueError, "detalhe.png"):

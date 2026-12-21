@@ -4,6 +4,7 @@ import sys
 import tomllib
 from io import BytesIO
 from datetime import date
+from hashlib import sha256
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -19,6 +20,11 @@ BASE = SITE + "/blog/"
 FONT = ROOT.parent / "src/fonts/pixel_operator"
 app = Flask(__name__, static_folder=None)
 IMAGES = ROOT / "images"
+
+
+def stylesheet():
+    digest = sha256((ROOT / "blog.css").read_bytes()).hexdigest()[:12]
+    return f"blog-{digest}.css"
 
 
 def image_path(name):
@@ -117,7 +123,7 @@ def page(slug=None):
         if post.get("cover"):
             schema["image"] = BASE + "images/" + post["cover"]
     return render_template("blog.html", posts=posts, post=post, schema=schema,
-                           base="../" if post else "./")
+                           base="../" if post else "./", stylesheet=stylesheet())
 
 
 @app.get("/blog/images/<name>")
@@ -152,7 +158,10 @@ def font():
 
 
 @app.get("/blog/blog.css")
-def css():
+@app.get("/blog/blog-<digest>.css")
+def css(digest=None):
+    if digest is not None and f"blog-{digest}.css" != stylesheet():
+        abort(404)
     return send_file(ROOT / "blog.css")
 
 
@@ -165,7 +174,7 @@ def sitemap():
 
 
 def export():
-    paths = ["blog/", "blog/blog.css", "blog/pixel.ttf", "sitemap.xml"]
+    paths = ["blog/", "blog/blog.css", "blog/" + stylesheet(), "blog/pixel.ttf", "sitemap.xml"]
     posts = load_posts()
     paths.extend(f"blog/{p['slug']}/" for p in posts)
     paths.extend(sorted({"blog/images/" + name for p in posts for name in p["files"]}))
