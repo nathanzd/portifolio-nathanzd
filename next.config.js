@@ -4,7 +4,6 @@ module.exports = phase => {
     if (phase !== PHASE_DEVELOPMENT_SERVER) {
         return {
             output: 'export',
-            basePath: (process.env.PAGES_BASE_PATH || '').replace(/\/+$/, ''),
             images: { unoptimized: true },
         }
     }

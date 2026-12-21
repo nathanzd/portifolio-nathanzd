@@ -34,7 +34,7 @@ Use Artigo ou Notícia. Troque a data pela de publicação e retire draft quando
 
 Para gerar a versão estática completa, rode sempre npm run build seguido de python blog/app.py export. O primeiro recria out e evita manter páginas removidas. Revise as três publicações iniciais antes do envio. Inclua os arquivos do portfólio ainda sem rastreamento, como src/images/nathan.png, src/app/projects.json, public/favicon.ico e public/curriculo.html.
 
-O workflow da main usa a URL do GitHub Pages como SITE_URL. Para outra hospedagem, configure essa variável com a URL completa do portfólio antes da exportação. Confira sitemap.xml na raiz publicada e envie esse endereço ao Google Search Console. Acompanhe impressões, cliques e consultas por Nathanzd e Nathan Ferreira.
+O site é publicado na raiz de https://portfolio.nathanzd.com/. Para mudar o domínio, atualize a URL canônica em src/app/layout.js, o link em public/curriculo.html e o valor padrão de SITE_URL em blog/app.py. Envie https://portfolio.nathanzd.com/sitemap.xml ao Google Search Console e acompanhe as consultas por Nathanzd e Nathan Ferreira.
 
 ## Revisão de interface
 

@@ -11,7 +11,7 @@ from flask import Flask, abort, render_template, send_file, send_from_directory
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT.parent / "out"
-SITE = os.getenv("SITE_URL", "https://nathanzd.github.io/portifolio-nathanzd").rstrip("/")
+SITE = os.getenv("SITE_URL", "https://portfolio.nathanzd.com").rstrip("/")
 BASE = SITE + "/blog/"
 FONT = ROOT.parent / "src/fonts/pixel_operator"
 app = Flask(__name__, static_folder=None)
