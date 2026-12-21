@@ -21,7 +21,7 @@ p,.meta,.author{color:#bbb}
 [hidden]{display:none!important}
 button{background:none;border:0;border-bottom:2px solid transparent;color:#aaa;font:inherit;padding:14px 0;cursor:pointer}
 button:hover,[aria-pressed=true]{color:white;border-color:white}
-.entry{display:grid;grid-template-columns:23% 1fr auto;gap:4%;padding:38px 0;border-top:1px solid #333}
+.entry{display:grid;grid-template-columns:28% minmax(0,1fr) auto;gap:4%;padding:38px 0;border-top:1px solid #333}
 .entry:hover{text-decoration:none}
 .entry:hover h2{text-decoration:underline;text-decoration-thickness:1px}
 .entry span{font-size:26px}
@@ -37,7 +37,13 @@ article h1{font-size:clamp(38px,5vw,64px)}
 .body h2{margin-top:42px}
 .body p{margin:22px 0;color:#ddd}
 pre{overflow:auto;padding:20px;background:#191919;font-size:16px}
-.body img{max-width:100%}
+.body img,.cover,.thumb{display:block;max-width:100%;height:auto;border-radius:8px}
+.body img{margin:28px auto}
+.cover{width:100%;margin-bottom:32px}
+.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;align-self:center}
+.illustrated .meta{margin-bottom:12px}
+.illustrated time{display:inline;margin-left:14px}
+.entry:focus-visible{outline:2px solid white;outline-offset:4px}
 footer{margin:60px 0 30px;border-top:1px solid #333;padding-top:28px}
 footer a:first-child{margin-right:auto}
 @media(max-width:720px){
@@ -48,6 +54,8 @@ footer a:first-child{margin-right:auto}
  .hero{display:block;padding:32px 0 15px}
  .hero svg{width:100%;display:block;margin-top:12px}
  .entry{grid-template-columns:1fr auto;gap:14px;padding:26px 0}
+ .thumb{grid-column:1/-1}
+ .illustrated time{float:none;margin-left:8px}
  .meta{grid-column:1/-1;font-size:19px}
  time{display:inline;float:right;margin:0}
  .entry span{font-size:20px}

@@ -10,6 +10,13 @@
 <meta property="og:description" content="{{ schema.description }}">
 <meta property="og:url" content="{{ schema.url }}">
 <meta property="og:type" content="{{ 'article' if post else 'website' }}">
+{% if schema.image %}
+<meta property="og:image" content="{{ schema.image }}">
+<meta property="og:image:alt" content="{{ post.cover_alt }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ schema.image }}">
+<meta name="twitter:image:alt" content="{{ post.cover_alt }}">
+{% endif %}
 <script type="application/ld+json">{{ schema|tojson }}</script>
 <link rel="stylesheet" href="{{ base }}blog.css">
 </head>
@@ -31,6 +38,9 @@
 <h1>{{ post.title }}</h1>
 <p class="intro">{{ post.description }}</p>
 <a class="author" href="../../">Nathan Ferreira · @nathanzd</a>
+{% if post.cover %}
+<img class="cover" src="../images/{{ post.cover }}" alt="{{ post.cover_alt }}" fetchpriority="high">
+{% endif %}
 <div class="body">{{ post.html|safe }}</div>
 </article>
 {% else %}
@@ -59,9 +69,11 @@
 {% for label in ['Tudo','Artigos','Notícias'] %}<button aria-pressed="{{ 'true' if loop.first else 'false' }}" data-kind="{{ ['', 'Artigo', 'Notícia'][loop.index0] }}">{{ label }}</button>{% endfor %}
 </div>
 {% for p in posts %}
-<a class="entry" data-type="{{ p.kind }}" href="{{ p.slug }}/">
-{{ meta(p) }}
-<div><h2>{{ p.title }}</h2><p>{{ p.description }}</p></div><span aria-hidden="true">↗</span>
+<a class="entry{% if p.cover %} illustrated{% endif %}" data-type="{{ p.kind }}" href="{{ p.slug }}/">
+{% if p.cover %}
+<img class="thumb" src="{{ p.thumb }}" alt="" width="640" height="360" loading="lazy">
+{% else %}{{ meta(p) }}{% endif %}
+<div>{% if p.cover %}{{ meta(p) }}{% endif %}<h2>{{ p.title }}</h2><p>{{ p.description }}</p></div><span aria-hidden="true">↗</span>
 </a>
 {% endfor %}
 <p id="empty" hidden>Nenhuma publicação nesta categoria.</p>

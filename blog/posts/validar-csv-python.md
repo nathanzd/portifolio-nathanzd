@@ -2,6 +2,8 @@ title = "Como detectar colunas ausentes em um CSV com Python"
 description = "Valide o cabeçalho logo na entrada do arquivo e indique quais campos faltam antes de iniciar a carga de dados."
 date = 2026-12-21
 topic = "Python"
+cover = "csv.svg"
+cover_alt = "Arquivo CSV com uma coluna destacada e um símbolo de validação."
 kind = "Artigo"
 +++
 Uma planilha de vendas chega toda manhã com as colunas `pedido`, `data` e `valor`. Um dia, a equipe troca o nome de `valor` para `total`. Se a automação gravar dados antes de perceber a mudança, o relatório pode ficar incompleto.

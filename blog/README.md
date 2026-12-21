@@ -13,6 +13,25 @@ Abra http://127.0.0.1:5000/blog/ para revisar. O Flask lê os posts a cada acess
 
 Para desenvolver os dois juntos, mantenha python blog/app.py rodando na porta 5000 e execute npm run dev em outro terminal. Acesse http://localhost:3000/blog. O Next encaminha as páginas e os arquivos do blog ao Flask durante o desenvolvimento.
 
+## Imagens e miniaturas
+
+Coloque as imagens em `blog/images/`. Use nomes em minúsculas, sem espaços, com letras de a a z, números, hífen ou sublinhado. São aceitos JPG, JPEG, PNG, WebP, GIF e SVG. Use apenas SVG de origem confiável. Para compartilhamento em redes sociais prefira JPG ou PNG em 1280 × 720.
+
+Para exibir uma capa, inclua estes dois campos antes de `+++` no arquivo do post. A capa é opcional e vale também para notícias.
+
+~~~toml
+cover = "join.svg"
+cover_alt = "Um pedido ligado a duas linhas de itens por uma junção SQL."
+~~~
+
+A listagem mostra um recorte central 16:9. O Flask gera uma miniatura WebP para imagens rasterizadas e usa o próprio arquivo para SVG. No artigo, a capa aparece inteira. Para incluir imagens no corpo, coloque cada imagem em uma linha entre parágrafos depois de `+++`.
+
+~~~markdown
+![Diagrama de um pedido ligado a dois itens](../images/join.svg)
+~~~
+
+Use o Markdown acima para que a exportação identifique os arquivos. Envie os arquivos de imagem junto com o post ao Git. A exportação copia somente as imagens locais referenciadas em posts publicados. Para atualizar o servidor local após instalar Pillow, reinicie o Flask e o Next.
+
 ## Publicação
 
 Crie blog/posts/meu-artigo.md com letras minúsculas, números e hífens. O nome define o endereço permanente. Exemplo:

@@ -2,6 +2,8 @@ title = "Por que o total de vendas dobrou depois do JOIN?"
 description = "Um pedido, dois itens e uma soma incorreta. Veja como identificar a origem da duplicação antes de levar os dados para o Power BI."
 date = 2026-12-21
 topic = "SQL"
+cover = "join.svg"
+cover_alt = "Um pedido ligado a duas linhas de itens por uma junção SQL."
 kind = "Artigo"
 +++
 Uma loja recebeu um pedido de R$ 120 com dois itens, um de R$ 40 e outro de R$ 80. No painel, a receita aparece como R$ 240. Antes de revisar a medida em DAX, vale olhar para as linhas que chegaram ao modelo.

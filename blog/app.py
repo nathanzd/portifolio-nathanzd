@@ -2,11 +2,14 @@ import os
 import re
 import sys
 import tomllib
+from io import BytesIO
 from datetime import date
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
 import markdown
+from markdown.treeprocessors import Treeprocessor
+from PIL import Image, ImageOps
 from flask import Flask, abort, render_template, send_file, send_from_directory
 
 ROOT = Path(__file__).resolve().parent
@@ -15,6 +18,40 @@ SITE = os.getenv("SITE_URL", "https://portfolio.nathanzd.com").rstrip("/")
 BASE = SITE + "/blog/"
 FONT = ROOT.parent / "src/fonts/pixel_operator"
 app = Flask(__name__, static_folder=None)
+IMAGES = ROOT / "images"
+
+
+def image_path(name):
+    if not re.fullmatch(r"[a-z0-9][a-z0-9_-]*\.(?:png|jpe?g|webp|gif|svg)", name):
+        raise ValueError(f"Nome de imagem inválido: {name}")
+    path = IMAGES / name
+    if not path.is_file() or path.is_symlink():
+        raise ValueError(f"Imagem ausente: {path}")
+    return path
+
+
+class PostImages(Treeprocessor):
+    def __init__(self, md, files):
+        super().__init__(md)
+        self.files = files
+
+    def run(self, root):
+        for img in root.iter("img"):
+            src = img.get("src", "")
+            if src.startswith(("https://", "http://")):
+                continue
+            name = src.removeprefix("../images/").removeprefix("/blog/images/")
+            path = image_path(name)
+            self.files.add(name)
+            img.set("src", "../images/" + name)
+            img.set("loading", "lazy")
+            if path.suffix != ".svg":
+                with Image.open(path) as image:
+                    width, height = image.size
+                    if image.getexif().get(274) in (5, 6, 7, 8):
+                        width, height = height, width
+                    img.set("width", str(width))
+                    img.set("height", str(height))
 
 
 def load_posts():
@@ -30,8 +67,18 @@ def load_posts():
                 and all(post[k].strip() for k in ("title", "description", "topic"))
                 and body.strip()):
             raise ValueError(f"Confira os campos e o nome de {path}")
+        files = set()
+        if post.get("cover"):
+            cover = image_path(post["cover"])
+            if not post.get("cover_alt", "").strip():
+                raise ValueError(f"Preencha cover_alt em {path}")
+            files.add(cover.name)
+            post["thumb"] = ("images/" + cover.name if cover.suffix == ".svg"
+                             else "thumbs/" + cover.name + ".webp")
+        md = markdown.Markdown(extensions=["fenced_code", "toc"])
+        md.treeprocessors.register(PostImages(md, files), "post_images", 5)
         post.update(slug=path.stem, url=BASE + path.stem + "/",
-                    html=markdown.markdown(body, extensions=["fenced_code", "toc"]))
+                    html=md.convert(body), files=files)
         posts.append(post)
     return sorted(posts, key=lambda p: p["date"], reverse=True)
 
@@ -67,8 +114,36 @@ def page(slug=None):
     if post:
         schema.update({"@type": "BlogPosting", "headline": title, "url": post["url"],
                        "datePublished": post["date"].isoformat(), "articleSection": post["topic"]})
+        if post.get("cover"):
+            schema["image"] = BASE + "images/" + post["cover"]
     return render_template("blog.html", posts=posts, post=post, schema=schema,
                            base="../" if post else "./")
+
+
+@app.get("/blog/images/<name>")
+def original(name):
+    try:
+        return send_file(image_path(name))
+    except ValueError:
+        abort(404)
+
+
+@app.get("/blog/thumbs/<name>.webp")
+def thumbnail(name):
+    try:
+        path = image_path(name)
+    except ValueError:
+        abort(404)
+    if path.suffix == ".svg":
+        abort(404)
+    with Image.open(path) as image:
+        image = ImageOps.exif_transpose(image)
+        scale = min(1, image.width / 640, image.height / 360)
+        size = (max(1, round(640 * scale)), max(1, round(360 * scale)))
+        image = ImageOps.fit(image, size, method=Image.Resampling.LANCZOS)
+        buffer = BytesIO()
+        image.save(buffer, format="WEBP", quality=84)
+    return app.response_class(buffer.getvalue(), mimetype="image/webp")
 
 
 @app.get("/blog/pixel.ttf")
@@ -91,7 +166,11 @@ def sitemap():
 
 def export():
     paths = ["blog/", "blog/blog.css", "blog/pixel.ttf", "sitemap.xml"]
-    paths.extend(f"blog/{p['slug']}/" for p in load_posts())
+    posts = load_posts()
+    paths.extend(f"blog/{p['slug']}/" for p in posts)
+    paths.extend(sorted({"blog/images/" + name for p in posts for name in p["files"]}))
+    paths.extend(sorted({"blog/" + p["thumb"] for p in posts
+                         if p.get("thumb", "").startswith("thumbs/")}))
     with app.test_client() as client:
         for path in paths:
             with client.get("/" + path) as response:
