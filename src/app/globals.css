@@ -66,3 +66,11 @@ form button{justify-self:start}
 }
 #top .heading { padding: 36px 0 48px; }
 #experience h4 { margin: 1.35em 0 .35em; font-size: 18px; }
+
+#projects article{padding:0}
+#projects .project-link{display:block}
+#projects img{display:block;width:100%;height:auto;border:1px solid #303030;margin-bottom:20px}
+#projects .project-link:hover img{border-color:#bbb}
+#projects .project-link:focus-visible,#projects .project-repo:focus-visible{outline:2px solid white;outline-offset:4px}
+#projects p{margin:10px 0 4px}
+#projects .project-repo{display:inline-flex;align-items:center;min-height:44px}

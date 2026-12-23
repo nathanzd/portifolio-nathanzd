@@ -1,1 +1,16 @@
-{"projects":[]}
+{
+  "projects": [
+    {
+      "title": "Argos Browser",
+      "url": "https://argos.nathanzd.com/",
+      "repository": "https://github.com/nathanzd/Argos_Browser",
+      "thumbnail": "/projects/argos-browser.png",
+      "stack": "Python · Selenium · MCP · FastAPI",
+      "description": {
+        "pt": "Criei o Argos para que agentes de IA possam pesquisar e interagir com sites em paralelo. Cada janela do Edge tem seu próprio perfil e sua fila de ações.",
+        "en": "I built Argos so AI agents can search and interact with websites in parallel. Each Edge window has its own profile and action queue.",
+        "es": "Creé Argos para que los agentes de IA puedan buscar información e interactuar con sitios web en paralelo. Cada ventana de Edge tiene su propio perfil y su propia cola de acciones."
+      }
+    }
+  ]
+}
