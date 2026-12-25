@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941">
+  <title>Argos Browser</title>
+  <defs>
+    <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M0 34V0H34" fill="none" stroke="#204936" stroke-width="3"/>
+    </pattern>
+    <g id="window">
+      <rect width="588" height="472" rx="14" fill="#07110d" stroke="#73ff9d" stroke-width="7"/>
+      <path d="M0 59H588" stroke="#73ff9d" stroke-width="6"/>
+      <path fill="#73ff9d" d="M25 20h19v19H25zM60 20h19v19H60zM95 20h19v19H95z"/>
+    </g>
+  </defs>
+  <rect width="1672" height="941" fill="#07110d"/>
+  <rect x="884" y="102" width="714" height="748" fill="url(#grid)"/>
+  <g font-family="Arial, sans-serif" font-weight="700" font-size="178" letter-spacing="-11">
+    <text x="66" y="433" fill="#f4fff7">Argos</text>
+    <text x="66" y="611" fill="#73ff9d">Browser</text>
+  </g>
+  <use href="#window" x="994" y="145"/>
+  <use href="#window" x="919" y="219"/>
+  <use href="#window" x="844" y="293"/>
+  <g transform="translate(918 436) scale(11)" fill="#73ff9d">
+    <path d="M0 10h3V7h4V4h5V2h5V1h6v1h5v2h5v3h4v3h3v2h-3v3h-4v3h-5v2h-5v1h-6v-1h-5v-2H7v-3H3v-3H0z"/>
+    <path fill="#07110d" d="M5 11h3V9h3V7h4V5h10v2h4v2h3v2h3v1h-4v2h-4v2H13v-2H9v-2H5Z"/>
+    <path d="M15 4h10v13H15z"/>
+    <path fill="#07110d" d="M18 8h5v6h-5z"/>
+    <path d="M21 7h3v3h-3z"/>
+  </g>
+  <path d="M1260 648v183l50-45 48 99 43-21-49-98h74z" fill="#f4fff7" stroke="#07110d" stroke-width="13"/>
+</svg>
