@@ -167,25 +167,46 @@ Na primeira execução, o Selenium pode precisar de acesso à internet pra obter
 
 Não. Também desenvolvi uma API utilizando o FastAPI, possibilitando que outros agentes que tenham acesso ao servidor local realizem requisições HTTP e interajam com o navegador.
 
-Atualmente, a API HTTP controla uma instância do Edge por servidor. Pra executar as quatro tarefas simultaneamente, como no exemplo do início do artigo, use a integração via MCP.
+Voltando ao exemplo do início do artigo, se eu já tenho um script que acompanha as issues dos meus projetos, preciso esperar o Codex terminar a pesquisa no LinkedIn pra rodar esse script?
 
-Se quiser testar a API, no mesmo ambiente virtual, execute os comandos abaixo.
+Posso deixar o script trabalhando no `edge2` enquanto outro agente consulta o LinkedIn no `edge1`, ambos via HTTP. Cada um faz suas próprias chamadas ao `POST /execute` informando o `browser_id`. Se os dois usarem o mesmo identificador, as ações entram na mesma fila.
+
+Também consigo enviar as quatro tarefas em uma única requisição. Pra testar, no mesmo ambiente virtual, inicio a API.
 
 ```powershell
 & $py -m pip install -r requirements.txt
 & $py server.py
 ```
 
-Em outro terminal, consulte o status do navegador e solicite o título da página aberta.
+Em outro terminal do PowerShell, vou abrir os quatro sites e pedir o título da página do GitHub.
 
 ```powershell
-Invoke-RestMethod http://127.0.0.1:8000/status
-Invoke-RestMethod http://127.0.0.1:8000/execute -Method Post -ContentType application/json -Body '{"command":"driver.title"}'
+$api = 'http://127.0.0.1:8000'
+$json = 'application/json'
+Invoke-RestMethod "$api/browsers/open" -Method Post -ContentType $json -Body '{"count":4}'
+
+$lote = @'
+{
+  "requests": [
+    {"browser_id":"edge1","command":"driver.get('https://www.linkedin.com/feed/')"},
+    {"browser_id":"edge2","command":"driver.get('https://github.com/issues')"},
+    {"browser_id":"edge3","command":"driver.get('https://www.linkedin.com/jobs/')"},
+    {"browser_id":"edge4","command":"driver.get('https://blog.python.org/')"},
+    {"browser_id":"edge2","command":"driver.title"}
+  ]
+}
+'@
+$resultados = Invoke-RestMethod "$api/execute/parallel" -Method Post -ContentType $json -Body $lote
+$resultados | Format-Table browser_id, state, result, exception
 ```
 
-O título será retornado no campo `result`. As demais operações estão disponíveis em `http://127.0.0.1:8000/docs`.
+Repare que informei o `edge2` duas vezes. Pra consultar o título, preciso aguardar o GitHub carregar. Já a página de vagas pode abrir enquanto isso. Se aparecer a tela de login, o título que vou receber é o dela. É por isso que, antes de pedir ao agente pra analisar as issues, verifico em qual página ele chegou.
 
-**Um cuidado importante.** O endpoint `/execute` aceita comandos Python e não exige autenticação. Mantenha a API restrita a um ambiente local confiável, sem expor a porta à internet. Quando terminar o teste, encerre o servidor com Ctrl+C.
+Aqui fiz só a primeira etapa. A partir daí, o agente precisa ler as páginas, escolher os filtros e consolidar os resultados. Se a navegação do GitHub falhar, o Argos pula a leitura do título naquele lote e as outras três pesquisas podem continuar.
+
+Pra conferir as janelas, utilizo `GET /browsers`. O `edge1` da API e o `edge1` do MCP têm perfis separados. Mesmo que eu já tenha feito login pelo MCP, posso precisar entrar novamente pela janela do HTTP.
+
+**Um cuidado importante.** A API executa Python. Mantenha o servidor em `127.0.0.1` e use apenas clientes de confiança. O exemplo usa a configuração padrão, sem autenticação. Pra exigir um token, defina `ARGOS_HTTP_TOKEN` antes de iniciar o servidor e envie o cabeçalho `Authorization: Bearer <token>` em cada chamada. Os detalhes estão no [README](https://github.com/nathanzd/Argos_Browser#vários-navegadores-via-http).
 
 ## Por onde começar?
 
