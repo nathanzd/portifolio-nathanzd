@@ -9,7 +9,7 @@ export default function ProjectCarrousel({ lang }) {
   const { title, description, url, thumbnail, stack, repository } = projects[index];
   const labels = {pt:["Anterior","Próximo"], en:["Previous","Next"], es:["Anterior","Siguiente"]};
   return <div>
-    <article aria-live="polite">
+    <article data-project={title} aria-live="polite">
       {url ? <a className="project-link" href={url}>
         {thumbnail && <Image src={thumbnail} alt="" width={1672} height={941} unoptimized />}
         <h3>{title} ↗</h3>

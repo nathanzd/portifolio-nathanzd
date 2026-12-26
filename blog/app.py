@@ -152,6 +152,16 @@ def thumbnail(name):
     return app.response_class(buffer.getvalue(), mimetype="image/webp")
 
 
+@app.get("/privacidade.html")
+def privacy():
+    return send_file(ROOT.parent / "public" / "privacidade.html")
+
+
+@app.get("/cookies.js")
+def cookies_script():
+    return send_file(ROOT.parent / "public" / "cookies.js")
+
+
 @app.get("/blog/pixel.ttf")
 def font():
     return send_file(FONT / "PixelOperator-Bold.ttf")
@@ -174,7 +184,7 @@ def sitemap():
 
 
 def export():
-    paths = ["blog/", "blog/blog.css", "blog/" + stylesheet(), "blog/pixel.ttf", "sitemap.xml"]
+    paths = ["privacidade.html", "cookies.js", "blog/", "blog/blog.css", "blog/" + stylesheet(), "blog/pixel.ttf", "sitemap.xml"]
     posts = load_posts()
     paths.extend(f"blog/{p['slug']}/" for p in posts)
     paths.extend(sorted({"blog/images/" + name for p in posts for name in p["files"]}))

@@ -20,19 +20,14 @@ const stacks = [
 export default function Home() {
   const [lang, setLang] = useState("pt");
   useEffect(() => {
-    const saved = localStorage.getItem("i18nextLng")?.slice(0, 2);
+    let saved;
+    try { saved = localStorage.getItem("i18nextLng")?.slice(0, 2); } catch { return; }
     if (Object.hasOwn(messages, saved)) setLang(saved);
   }, []);
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
   const { headerMenu: menu, profile, title, contact } = messages[lang].translations;
   return <>
-    <Script src="https://www.googletagmanager.com/gtag/js?id=G-2GCC51TB88"/>
-    <Script id="analytics">{`
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments)}
-      gtag('js', new Date());
-      gtag('config', 'G-2GCC51TB88');
-    `}</Script>
+    <Script src="/cookies.js" />
     <header><nav>
       <a className="brand" href="#top">nathanzd</a>
       <div className="links">
@@ -41,7 +36,7 @@ export default function Home() {
         <a href="./blog/" hrefLang="pt-BR">Blog</a>
       </div>
       <select aria-label="Idioma / Language" value={lang} onChange={event => {
-        localStorage.setItem("i18nextLng", event.target.value);
+        try { localStorage.setItem("i18nextLng", event.target.value); } catch { /* Session only */ }
         setLang(event.target.value);
       }}>
         <option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option>
@@ -92,5 +87,6 @@ export default function Home() {
         <ContactComponent labels={contact.contactForm}/>
       </section>
     </main>
+    <div id="cookie-settings" />
   </>;
 }
