@@ -52,7 +52,7 @@
   new MutationObserver(translate).observe(document.documentElement, { attributeFilter: ["lang"] });
 
   function startEvents(gtag) {
-    const article = document.querySelector("main article .body");
+    const article = location.pathname.startsWith("/blog/") && document.querySelector("main article .body");
     const area = article ? "article" : location.pathname.startsWith("/blog/") ? "blog" : "portfolio";
     function track(name, params = {}) {
       if (active) gtag("event", name, { site_area: area, ...params });

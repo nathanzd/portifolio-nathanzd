@@ -60,7 +60,7 @@ export default function Home() {
         <h2>{menu.experience}</h2>
         <div>
           <p className="summary">{profile.summary}</p>
-          <p className="education">{profile.education} · São Paulo, SP</p>
+          <p className="education">{profile.education} · São Paulo, SP · <a href="/sobre/" hrefLang="pt-BR"><u>{{pt:"Sobre mim", en:"About me (PT)", es:"Sobre mí (PT)"}[lang]}</u></a></p>
           {profile.jobs.map(job => <article key={job.period}>
             <small>{job.company} · {job.period}</small>
             <h3>{job.role}</h3>

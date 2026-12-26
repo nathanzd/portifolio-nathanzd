@@ -10,34 +10,58 @@
 <meta property="og:description" content="{{ schema.description }}">
 <meta property="og:url" content="{{ schema.url }}">
 <meta property="og:type" content="{{ 'article' if post else 'website' }}">
-{% if schema.image %}
-<meta property="og:image" content="{{ schema.image }}">
-<meta property="og:image:alt" content="{{ post.cover_alt }}">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{{ schema.image }}">
-<meta name="twitter:image:alt" content="{{ post.cover_alt }}">
-{% endif %}
+<meta name="author" content="Nathan Ferreira">
+<meta property="og:site_name" content="Nathanzd">
+<meta property="og:locale" content="pt_BR">
+{% if post %}<meta property="article:published_time" content="{{ schema.datePublished }}">
+<meta property="article:author" content="{{ schema.author.url }}sobre/">{% endif %}
+{% set has_photo = schema.image and not schema.image.endswith('.svg') %}
+{% set image = schema.image if has_photo else (schema.mainEntity if about else schema.author).image %}
+{% set alt = post.cover_alt if has_photo else "Nathan Ferreira (nathanzd)" %}
+<meta property="og:image" content="{{ image }}">
+<meta property="og:image:alt" content="{{ alt }}">
+<meta name="twitter:card" content="{{ 'summary_large_image' if has_photo else 'summary' }}">
+<meta name="twitter:title" content="{{ schema.name }}">
+<meta name="twitter:description" content="{{ schema.description }}">
+<meta name="twitter:image" content="{{ image }}">
+<meta name="twitter:image:alt" content="{{ alt }}">
 <script type="application/ld+json">{{ schema|tojson }}</script>
 <link rel="stylesheet" href="{{ base }}{{ stylesheet }}">
 </head>
 <body>
 <header>
-<a class="brand" href="{{ base }}../">nathanzd</a>
-<nav><a href="{{ base }}" aria-current="{{ 'true' if not post else 'false' }}">Blog</a>
-<a href="{{ base }}../">Portfólio</a>
-<a class="contact" href="{{ base }}../#contact">Contato</a></nav>
+<a class="brand" href="/">nathanzd</a>
+<nav><a href="{{ base }}" aria-current="{{ 'true' if not post and not about else 'false' }}">Blog</a>
+<a href="/">Portfólio</a>
+<a class="contact" href="/#contact">Contato</a></nav>
 </header>
 <main>
 {% macro meta(p) %}
 <div class="meta">{{ p.kind }} · {{ p.topic }} <time datetime="{{ p.date }}">{{ p.date.strftime('%d/%m/%Y') }}</time></div>
 {% endmacro %}
-{% if post %}
+{% if about %}
+<article>
+<a href="/">← Portfólio</a>
+<div class="meta">Sobre mim</div>
+<h1>Quem é nathanzd?</h1>
+<p class="intro">Sou Nathan Ferreira. Uso o nome nathanzd para publicar meus projetos e escrever sobre dados, automação e software.</p>
+<div class="body">
+<p>Moro em São Paulo e trabalho na Prosegur. Desenvolvo soluções de BI e aplicativos que ajudam equipes a acompanhar operações, identificar riscos e avaliar a rentabilidade de contratos.</p>
+<h2>O que desenvolvo</h2>
+<p>Uso Python e SQL para preparar dados e automatizar tarefas. Com Power BI e Power Platform, crio relatórios e aplicações para quem trabalha com esses dados no dia a dia.</p>
+<p>Criei o <a href="https://argos.nathanzd.com/">Argos Browser</a> para que agentes de IA possam executar tarefas em paralelo em janelas independentes do navegador. O <a href="https://github.com/nathanzd/Argos_Browser">código está no GitHub</a>.</p>
+<h2>O que escrevo</h2>
+<p>No <a href="/blog/">blog</a>, compartilho exemplos de problemas que aparecem no trabalho com dados, como <a href="/blog/duplicatas-sql/">investigar vendas duplicadas depois de um JOIN</a> e <a href="/blog/validar-csv-python/">identificar colunas ausentes em arquivos CSV</a>.</p>
+<p>Veja meu <a href="/curriculo.html" class="resume">currículo</a> ou <a href="/#contact">entre em contato</a>.</p>
+</div>
+</article>
+{% elif post %}
 <article>
 <a href="../">← Todas as publicações</a>
 {{ meta(post) }}
 <h1>{{ post.title }}</h1>
 <p class="intro">{{ post.description }}</p>
-<a class="author" href="../../">Nathan Ferreira · @nathanzd</a>
+<a class="author" href="/sobre/">Nathan Ferreira · @nathanzd</a>
 {% if post.cover %}
 <img class="cover" src="../images/{{ post.cover }}" alt="{{ post.cover_alt }}" fetchpriority="high">
 {% endif %}
@@ -91,7 +115,7 @@ filters.onclick = event => {
 </script>
 {% endif %}
 </main>
-<footer><a href="{{ base }}../">Nathan Ferreira</a><a href="https://github.com/nathanzd">GitHub ↗</a><a href="https://www.linkedin.com/in/nathanzd/">LinkedIn ↗</a></footer>
+<footer><a href="{{ '/' if about else '/sobre/' }}">Nathan Ferreira</a><a href="https://github.com/nathanzd">GitHub ↗</a><a href="https://www.linkedin.com/in/nathanzd/">LinkedIn ↗</a></footer>
 <div id="cookie-settings"></div>
-<script src="{{ base }}../cookies.js"></script>
+<script src="/cookies.js"></script>
 </body></html>

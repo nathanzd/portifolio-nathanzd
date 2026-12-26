@@ -13,6 +13,7 @@ module.exports = phase => {
         trailingSlash: true,
         async rewrites() {
             return [
+                ...['/sobre/', '/robots.txt', '/llms.txt', '/nathan-ferreira.png'].map(source => ({source, destination: flask + source})),
                 { source: '/blog/images/:file', destination: flask + '/blog/images/:file' },
                 { source: '/blog/thumbs/:file', destination: flask + '/blog/thumbs/:file' },
                 { source: '/blog/', destination: flask + '/blog/' },

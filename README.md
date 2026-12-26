@@ -1,4 +1,8 @@
-This is my interative resume made with nextjs and reactjs.
+# Nathan Ferreira (nathanzd)
+
+[Portfólio oficial](https://portfolio.nathanzd.com/) · [Sobre mim](https://portfolio.nathanzd.com/sobre/) · [Blog](https://portfolio.nathanzd.com/blog/) · [Argos Browser](https://argos.nathanzd.com/)
+
+Dados, automação e desenvolvimento de software. O portfólio usa Next.js e o blog usa Flask. Para gerar o site completo, execute `npm run build` e depois `python blog/app.py export` com as dependências de `blog/requirements.txt` instaladas.
 
 ## Getting Started
 

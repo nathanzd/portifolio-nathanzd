@@ -1,3 +1,4 @@
+import json
 import os
 import re
 import sys
@@ -14,6 +15,7 @@ from PIL import Image, ImageOps
 from flask import Flask, abort, render_template, send_file, send_from_directory
 
 ROOT = Path(__file__).resolve().parent
+PROJECT = ROOT.parent
 OUT = ROOT.parent / "out"
 SITE = os.getenv("SITE_URL", "https://portfolio.nathanzd.com").rstrip("/")
 BASE = SITE + "/blog/"
@@ -109,15 +111,15 @@ def page(slug=None):
     post = next((p for p in posts if p["slug"] == slug), None)
     if slug and not post:
         abort(404)
-    author = {"@type": "Person", "name": "Nathan Ferreira", "alternateName": "Nathanzd",
-              "url": SITE + "/", "sameAs": ["https://github.com/nathanzd",
-                                           "https://www.linkedin.com/in/nathanzd/"]}
+    author = person()
     title = post["title"] if post else "Blog de Nathan Ferreira"
     description = post["description"] if post else (
         "Artigos e notícias de Nathan Ferreira (Nathanzd) sobre Python, SQL, BI e automação.")
     schema = {"@context": "https://schema.org", "@type": "Blog", "name": title,
               "description": description, "url": BASE, "author": author, "inLanguage": "pt-BR"}
+    schema.update({"@id": BASE, "isPartOf": {"@id": SITE + "/#website"}})
     if post:
+        schema.update({"@id": post["url"], "isPartOf": {"@id": BASE}, "publisher": author})
         schema.update({"@type": "BlogPosting", "headline": title, "url": post["url"],
                        "datePublished": post["date"].isoformat(), "articleSection": post["topic"]})
         if post.get("cover"):
@@ -154,12 +156,12 @@ def thumbnail(name):
 
 @app.get("/privacidade.html")
 def privacy():
-    return send_file(ROOT.parent / "public" / "privacidade.html")
+    return send_file(PROJECT / "public" / "privacidade.html")
 
 
 @app.get("/cookies.js")
 def cookies_script():
-    return send_file(ROOT.parent / "public" / "cookies.js")
+    return send_file(PROJECT / "public" / "cookies.js")
 
 
 @app.get("/blog/pixel.ttf")
@@ -175,16 +177,62 @@ def css(digest=None):
     return send_file(ROOT / "blog.css")
 
 
+def person():
+    profile = json.loads((PROJECT / "src/app/person.json").read_text(encoding="utf-8-sig"))
+    return dict(profile, url=SITE + "/", image=SITE + "/nathan-ferreira.png",
+                **{"@id": SITE + "/#nathan"})
+
+
+@app.get("/nathan-ferreira.png")
+def portrait():
+    return send_file(PROJECT / "src/images/nathan.png")
+
+
+@app.get("/sobre/")
+def about():
+    author = person()
+    schema = {"@context": "https://schema.org", "@type": "ProfilePage",
+              "name": "Quem é Nathan Ferreira (nathanzd)?", "url": SITE + "/sobre/",
+              "description": author["description"], "mainEntity": author,
+              "inLanguage": "pt-BR", "isPartOf": {"@id": SITE + "/#website"}}
+    return render_template("blog.html", about=True, schema=schema, post=None,
+                           base="../blog/", stylesheet=stylesheet())
+
+
+@app.get("/robots.txt")
+def robots():
+    rules = ["User-agent: *", "Allow: /", "", "User-agent: OAI-SearchBot",
+             "Allow: /", "", "Sitemap: " + SITE + "/sitemap.xml"]
+    return app.response_class("\n".join(rules) + "\n", mimetype="text/plain")
+
+
+@app.get("/llms.txt")
+def llms():
+    profile = person()
+    lines = ["# Nathan Ferreira (nathanzd)", "", "> " + profile["description"], "",
+             "## Páginas oficiais", "", f"- [Portfólio]({SITE}/)", f"- [Sobre]({SITE}/sobre/)",
+             f"- [Blog]({BASE})", f"- [Currículo]({SITE}/curriculo.html)",
+             "- [GitHub](" + profile["sameAs"][0] + ")", "- [LinkedIn](" + profile["sameAs"][1] + ")",
+             "", "## Projetos", ""]
+    projects = json.loads((PROJECT / "src/app/projects.json").read_text(encoding="utf-8"))
+    for project in projects["projects"]:
+        if project.get("url"):
+            lines.append(f"- [{project['title']}]({project['url']})")
+    lines.extend(["", "## Publicações", ""])
+    lines.extend(f"- [{p['title']}]({p['url']}) — {p['description']}" for p in load_posts())
+    return app.response_class("\n".join(lines) + "\n", mimetype="text/plain")
+
+
 @app.get("/sitemap.xml")
 def sitemap():
     root = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
-    for url in [SITE + "/", BASE, *(p["url"] for p in load_posts())]:
+    for url in [SITE + "/", SITE + "/sobre/", SITE + "/curriculo.html", BASE, *(p["url"] for p in load_posts())]:
         ET.SubElement(ET.SubElement(root, "url"), "loc").text = url
     return ET.tostring(root, encoding="utf-8", xml_declaration=True), {"Content-Type": "application/xml"}
 
 
 def export():
-    paths = ["privacidade.html", "cookies.js", "blog/", "blog/blog.css", "blog/" + stylesheet(), "blog/pixel.ttf", "sitemap.xml"]
+    paths = ["sobre/", "robots.txt", "llms.txt", "nathan-ferreira.png", "privacidade.html", "cookies.js", "blog/", "blog/blog.css", "blog/" + stylesheet(), "blog/pixel.ttf", "sitemap.xml"]
     posts = load_posts()
     paths.extend(f"blog/{p['slug']}/" for p in posts)
     paths.extend(sorted({"blog/images/" + name for p in posts for name in p["files"]}))
