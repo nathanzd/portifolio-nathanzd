@@ -31,11 +31,10 @@ if __name__ == "__main__":
         text=True).splitlines()
     urls = changed_urls(files)
     if urls:
-        with urlopen(f"{BASE}/{KEY}.txt", timeout=20) as response:
-            if response.read().decode().strip() != KEY:
-                raise ValueError("IndexNow key not visible on Pages")
+        if Path(f"public/{KEY}.txt").read_text().strip() != KEY:
+            raise ValueError("IndexNow key missing from the public directory")
         payload = json.dumps({"host": HOST, "key": KEY, "urlList": urls}).encode()
         request = Request("https://api.indexnow.org/indexnow", data=payload,
-                          headers={"Content-Type": "application/json; charset=utf-8"})
+                          headers={"User-Agent": "Nathanzd-IndexNow/1.0", "Content-Type": "application/json; charset=utf-8"})
         with urlopen(request, timeout=30) as response:
             print("IndexNow", response.status, urls)
